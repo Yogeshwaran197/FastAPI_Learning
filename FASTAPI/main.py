@@ -18,9 +18,22 @@ def contact():
         "github" : "www.github/Yogeshwaran197.com"
     }
 
+def load_data():
+    with open("products.json", "r") as file:
+        return json.load(file)
+
 @app.get("/products")
 def products():
-    with open("products.json", "r") as file:
-        products = json.load(file)
-    
+    products = load_data() 
     return products
+
+
+@app.get("/products/{product_id}")
+def product(product_id : int):
+    data = load_data()
+
+    for item in data:
+        if item["id"] == product_id:
+            return item
+    
+ 
