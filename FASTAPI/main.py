@@ -1,4 +1,5 @@
-from fastapi import FastAPI
+from h11._abnf import status_code
+from fastapi import FastAPI, HTTPException
 import json
 
 
@@ -35,5 +36,11 @@ def product(product_id : int):
     for item in data:
         if item["id"] == product_id:
             return item
+        
+        else:
+            raise HTTPException(
+                status_code = 404,
+                detail = f"Product with 'id:{product_id}' does not exist"
+            )
     
  
