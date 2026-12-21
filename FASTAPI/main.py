@@ -1,5 +1,5 @@
 from h11._abnf import status_code
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Path
 import json
 
 
@@ -30,17 +30,21 @@ def products():
 
 
 @app.get("/products/{product_id}")
-def product(product_id : int):
+def product(product_id : int = 
+    Path(...,
+    description= "the id of products",
+    examples=[1,2]
+)):
+
     data = load_data()
 
     for item in data:
         if item["id"] == product_id:
             return item
         
-        else:
-            raise HTTPException(
-                status_code = 404,
-                detail = f"Product with 'id:{product_id}' does not exist"
-            )
+    raise HTTPException(
+        status_code = 404,
+        detail = f"Product with 'id:{product_id}' does not exist"
+    )
     
  
