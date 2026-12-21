@@ -46,5 +46,20 @@ def product(product_id : int =
         status_code = 404,
         detail = f"Product with 'id:{product_id}' does not exist"
     )
+
+@app.get("/filter")
+def filter_products(name : str = None):
+
+    data = load_data()
+    if data is None:
+        return data
+    
+    filtered = []
+    for d in data:
+        if d["name"] == name:
+            filtered.append(d)
+    
+    return filtered
+
     
  
