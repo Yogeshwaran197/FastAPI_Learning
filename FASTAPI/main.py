@@ -1,5 +1,7 @@
+
 from h11._abnf import status_code
-from fastapi import FastAPI, HTTPException, Path
+from anyio import abc
+from fastapi import FastAPI, HTTPException, Path, Query
 import json
 
 
@@ -48,10 +50,15 @@ def product(product_id : int =
     )
 
 @app.get("/filter")
-def filter_products(name : str = None):
+def filter_products(
+    name : str = 
+        Query(None,
+        description = "name of the product",
+        examples = ["Wireless Mouse"]
+        )):
 
     data = load_data()
-    if data is None:
+    if name is None:
         return data
     
     filtered = []
@@ -60,6 +67,59 @@ def filter_products(name : str = None):
             filtered.append(d)
     
     return filtered
+
+SORT_FIELDS = ["price","name","category"]
+SORT_ORDER  = ["asc", "desc"]
+
+
+@app.get("/sort")
+def sort_products(
+    sort_by : str = 
+        Query(None,
+            description="sort by price, name and category",
+            example=["price"],
+        ),
+    order : str =
+        Query("asc",
+        description="order of sort, asc or desc"
+        )
+    ):
+
+
+    if sort_by not in SORT_FIELDS:
+        HTTPException(
+            status_code = 404,
+            detail = f"Invaild sort type '{sort_by}', choose from {SORT_FIELDS}"
+        )
+
+    if order not in SORT_FIELDS:
+        HTTPException(
+            status_code = 404,
+            detail = f"Invaild sort order '{order}', choose from {SORT_ORDER}"
+        )
+
+    
+    data = load_data()
+    sort = []
+
+    for d in data:
+        sort.append(d)
+    
+    reverse = (order == "desc")
+    sorted_products = sorted(
+        sort,
+        key = lambda s: s[sort_by],
+        reverse = reverse,
+    )
+
+    return sorted_products
+    
+
+
+
+    
+
+
 
     
  
