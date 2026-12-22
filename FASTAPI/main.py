@@ -115,8 +115,49 @@ def sort_products(
     return sorted_products
     
 
+'''
 
+PAGINATION
+http://127.0.0.1:8000/paginate?page=1&limit=2
 
+page -> which page you want
+limit -> how many students(records) on one page
+
+Formula:
+start = (page - 1) * limit
+end = start + limit
+
+'''
+
+@app.get("/paginate")
+def paginate_products(
+    page : int = Query(
+        1, ge = 1,
+        description="The page that you want to visit(start with 1)"
+    ),
+    limit : int = Query(
+        2, ge=2, le =100,
+        description="Limit of products that you wanna see per page"
+    )
+):
+
+    data = load_data()
+    products = []
+
+    for d in data:
+        products.append(d)
+
+    start = (page -1) * limit
+    end = start + limit
+
+    page_product = products[start:end]
+
+    return {
+        "page" : page,
+        "limit" : limit,
+        "product" : page_product,
+        "total_products" : len(products)
+    }
     
 
 
