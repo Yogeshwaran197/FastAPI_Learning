@@ -1,6 +1,6 @@
 
 from h11._abnf import status_code
-from anyio import abc
+from pydantic import BaseModel, Field, field_validator, computed_field
 from fastapi import FastAPI, HTTPException, Path, Query
 import json
 
@@ -158,6 +158,42 @@ def paginate_products(
         "product" : page_product,
         "total_products" : len(products)
     }
+
+class product(BaseModel):
+    id : int = Field(..., examples=[1,2,3])
+    name : str = Field(..., min_length=2, max_length=50)
+    description : str = Field(..., description = "description about the product")
+    price  : float = Field(..., description = "price of the porduct" )
+    category : str = Field(..., max_length=50)
+    in_stock :  bool = Field(...,  description = "wheather product in stock or not")
+    quantity : int = Field(... , description= "quantity of the product")
+    
+
+    #Custom Rule : Name must contain only letters and spaces
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, value):
+        if not value.replace(" ", "").isalpha():
+            raise ValueError("Name must contain only letters and spaces")
+        
+        return value.title()
+
+    @computed_field
+    @property
+    def is_expensive(self) -> str :
+        if self.price < 1000:
+            return "cheap"
+        elif self.price >=  1000 and self.price <= 2000:
+            return "affordable"
+        else:
+            return "expensive"
+
+
+
+
+            
+
+        
     
 
 
