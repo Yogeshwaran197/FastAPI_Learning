@@ -25,6 +25,10 @@ def load_data():
     with open("products.json", "r") as file:
         return json.load(file)
 
+def save_data(data):
+    with open("products.json", "w") as file:
+        json.dump(data, file, indent=4)
+
 @app.get("/products")
 def products():
     products = load_data() 
@@ -159,7 +163,7 @@ def paginate_products(
         "total_products" : len(products)
     }
 
-class product(BaseModel):
+class Product(BaseModel):
     id : int = Field(..., examples=[1,2,3])
     name : str = Field(..., min_length=2, max_length=50)
     description : str = Field(..., description = "description about the product")
@@ -189,11 +193,27 @@ class product(BaseModel):
             return "expensive"
 
 
+@app.post("/create", status_code=201)
+def create_product( product : Product):
+    
+    data = load_data()
 
+    for p in data:
+        if p["id"] == product.id:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Product with ID '{product.id}' already exists." 
+    )
 
-            
-
+    
+    data.append(product.model_dump())
+    save_data(data)
         
+
+    return {
+        "message": "Product created Successfully",
+        "product": product
+    }
     
 
 
