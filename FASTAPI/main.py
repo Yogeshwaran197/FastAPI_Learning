@@ -264,5 +264,38 @@ def update_product(
     }
 
 
+@app.delete('/delete/{product_id}')
+def delete_products(
+    product_id : int  = Path(
+        description = "ID of the product",
+        examples= [1,2,3]
+        )
+    ):
+
+
+    data = load_data()
+
+    index = next(
+        i for i, p in enumerate(data) if p['id'] == product_id
+    )
+
+    if index is None:
+        raise HTTPException(
+            status_code=404, 
+            detail="Product with this 'id' not found"
+        )
+
+    
+    del data[index]
+    save_data(data)
+
+    return {
+        "message" : "Deleted the requested product details succesfully",
+        "product" : data
+    }
+
+
+
+
 
  

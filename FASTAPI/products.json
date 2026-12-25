@@ -1,13 +1,13 @@
 [
-    {
+     {
         "id": 1,
-        "name": "Computer Cpu",
-        "description": "CPU for computer, core compents of pc",
-        "price": 20000.0,
-        "category": "Electronics",
-        "in_stock": true,
-        "quantity": 100,
-        "is_expensive": "expensive"
+        "name": "Running Shoes",
+        "description": "Lightweight running shoes",
+        "price": 1899.0,
+        "category": "Footwear",
+        "in_stock": false,
+        "quantity": 0,
+        "is_expensive": "affordable"
     },
     {
         "id": 2,
@@ -55,5 +55,5 @@
         "in_stock": true,
         "quantity": 50,
         "is_expensive": "expensive"
-    }
+    },
 ]
