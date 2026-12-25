@@ -1,24 +1,16 @@
 [
     {
         "id": 1,
-        "name": "Wireless Mouse",
-        "description": "Ergonomic wireless mouse with USB receiver",
-        "price": 799.0,
+        "name": "Computer Cpu",
+        "description": "CPU for computer, core compents of pc",
+        "price": 20000.0,
         "category": "Electronics",
         "in_stock": true,
-        "quantity": 150
+        "quantity": 100,
+        "is_expensive": "expensive"
     },
     {
         "id": 2,
-        "name": "Mechanical Keyboard",
-        "description": "RGB backlit mechanical keyboard with blue switches",
-        "price": 2499.0,
-        "category": "Electronics",
-        "in_stock": true,
-        "quantity": 80
-    },
-    {
-        "id": 3,
         "name": "Running Shoes",
         "description": "Lightweight running shoes with cushioned sole",
         "price": 1899.0,
@@ -27,7 +19,7 @@
         "quantity": 0
     },
     {
-        "id": 4,
+        "id": 3,
         "name": "Stainless Steel Water Bottle",
         "description": "1L insulated water bottle, keeps drinks cold for 24 hours",
         "price": 599.0,
@@ -36,7 +28,7 @@
         "quantity": 320
     },
     {
-        "id": 5,
+        "id": 4,
         "name": "Bluetooth Headphones",
         "description": "Over-ear noise-cancelling headphones with 30hr battery",
         "price": 3499.0,
@@ -45,7 +37,7 @@
         "quantity": 45
     },
     {
-        "id": 6,
+        "id": 5,
         "name": "Gaming Headset",
         "description": "Wireless gaming headset with microphone",
         "price": 1999.0,
@@ -53,5 +45,15 @@
         "in_stock": true,
         "quantity": 25,
         "is_expensive": "affordable"
+    },
+    {
+        "id": 7,
+        "name": "Smart Watch",
+        "description": "Smartwatch with heart rate monitoring and Bluetooth connectivity",
+        "price": 2999.0,
+        "category": "Electronics",
+        "in_stock": true,
+        "quantity": 50,
+        "is_expensive": "expensive"
     }
 ]

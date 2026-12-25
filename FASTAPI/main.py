@@ -216,7 +216,53 @@ def create_product( product : Product):
     }
     
 
+class ProductUpdate(BaseModel):
+    name: str | None = Field(None, min_length=2, max_length=50)
+    description: str | None = None
+    price: float | None = None
+    category: str | None = Field(None, max_length=50)
+    in_stock: bool | None = None
+    quantity: int | None = None
 
 
+@app.put("/update_product/{product_id}")
+def update_product(
+    product_update : ProductUpdate,
+    product_id : int = Path(
+        description= "id of the product to update the details",
+        examples=[1]
+    )
+    ):
+
+    data = load_data()
+
+    index = next(
+        (i for i, p in enumerate(data) if p["id"] == product_id),
+        None
+    )
+
+    if index is None:
+        raise HTTPException(status_code=404, detail="Product not found")
+
+
+    existing = data[index]
+
+    update = product_update.model_dump(exclude_unset=True)
+
+    for key, value in update.items():
+        existing[key] = value
     
+    product = Product(**existing)
+
+    data[index] = product.model_dump()
+    save_data(data)
+
+
+    return {
+        "message" : "updated the product details",
+        "products " : product
+    }
+
+
+
  
